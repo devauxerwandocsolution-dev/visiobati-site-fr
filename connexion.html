@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connexion et tableau de bord VisioBati</title>
+<meta name="description" content="VisioBati : conseil travaux en visio et sur place par des professionnels du bâtiment sélectionnés, et vérification de devis. Ouverture au second semestre 2027.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#16181D;background:#FFFFFF}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+/* Prix barrés en rouge tant que le service n’est pas ouvert */
+.barre{position:relative;display:inline-block;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(120,124,132,0.45)}
+.barre::after{content:"";position:absolute;left:-6%;right:-6%;top:50%;height:3px;background:#DC2626;border-radius:2px;transform:rotate(-12deg);-webkit-text-stroke:0}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif}
+</style>
+</head>
+<body>
+<div style="position: relative; width: 100%; min-height: 100vh; background: radial-gradient(circle at 0% 0%, #BFDBFE 0, rgba(191,219,254,0) 42%), radial-gradient(circle at 100% 35%, #FEF08A 0, rgba(254,240,138,0) 38%), radial-gradient(circle at 20% 110%, #DBEAFE 0, rgba(219,234,254,0) 45%), #FFFFFF">
+<div aria-hidden="true" style="position: fixed; top: 0; right: 0; width: 320px; height: 320px; overflow: hidden; pointer-events: none; z-index: 50">
+<div style="position: absolute; top: 74px; right: -96px; width: 420px; transform: rotate(38deg); background: #FACC15; color: #16181D; text-align: center; padding: 12px 0; font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 6px 18px rgba(22,24,29,0.25); border-top: 2px solid #16181D; border-bottom: 2px solid #16181D">Ouverture au second semestre 2027</div>
+</div>
+<p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: 0">VisioBati ouvre en 2027.</p>
+
+<header style="background: rgba(255,255,255,0.72); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(22,24,29,0.06); color: #16181D">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#2563EB"></circle><g transform="translate(6 6)"><path d="M8.17 5.7L1 10.48V21h5v-8h4v8h5V10.25L8.17 5.7zM13 19h-1v-8H4v8H3v-7.45l5.17-3.38L13 11.4V19zM10 3v1.97l2 1.33V5h9v14h-4v2h6V3H10zM17 7h2v2h-2zM17 11h2v2h-2zM17 15h2v2h-2z" fill="#FFFFFF"></path></g></svg>
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #16181D">VisioBati</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 22px; align-items: center; font-size: 15px">
+<a href="index.html" style="color: #5B5F66; text-decoration: none">Présentation</a>
+<a href="particuliers.html" style="color: #5B5F66; text-decoration: none">Particuliers</a>
+<a href="professionnels.html" style="color: #5B5F66; text-decoration: none">Professionnels</a>
+</nav>
+</div>
+</header>
+
+<div id="vue-connexion">
+<section style="padding: 64px 24px 96px; display: flex; justify-content: center">
+<div style="width: 100%; max-width: 440px; background: rgba(255,255,255,0.62); border-radius: 28px; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px; border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(16px); box-shadow: 0 8px 30px rgba(22,24,29,0.10)">
+<h1 style="margin: 0; font-size: 30px">Se connecter</h1>
+<p style="margin: 0; color: #5B5F66; line-height: 1.5">Le même compte que dans l’appli, pour les particuliers comme pour les professionnels.</p>
+<div style="display: flex; gap: 8px; background: #EEF2F9; border-radius: 999px; padding: 4px">
+<button type="button" id="onglet-client" style="flex: 1; border: none; border-radius: 999px; padding: 10px; font: inherit; font-weight: 600; cursor: pointer; background: transparent; color: #5B5F66">Particulier</button>
+<button type="button" id="onglet-pro" style="flex: 1; border: none; border-radius: 999px; padding: 10px; font: inherit; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #1D4ED8; box-shadow: 0 1px 3px rgba(15,27,45,0.15)">Professionnel</button>
+</div>
+<button type="button" data-action="connecter" style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 999px; padding: 14px; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 1px 3px rgba(15,27,45,0.12)">
+<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"></path><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"></path><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.8-6a24 24 0 0 0 0 21.4z"></path><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"></path></svg>
+Continuer avec Google
+</button>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="mail" style="font-weight: 600; font-size: 14px">Adresse e-mail</label>
+<input id="mail" type="email" placeholder="vous@exemple.fr" style="border: 1px solid #CBD5E1; border-radius: 14px; padding: 14px; font: inherit">
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<label for="mdp" style="font-weight: 600; font-size: 14px">Mot de passe</label>
+<input id="mdp" type="password" style="border: 1px solid #CBD5E1; border-radius: 14px; padding: 14px; font: inherit">
+</div>
+<button type="button" data-action="connecter" style="background: #1D4ED8; color: #FFFFFF; border: none; border-radius: 999px; padding: 15px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(29,78,216,0.35)">Se connecter</button>
+<a href="professionnels.html" style="text-align: center; font-size: 14px">Pas encore de compte ? Découvrir VisioBati</a>
+</div>
+</section>
+</div>
+
+<div id="vue-tableau" hidden>
+<section style="padding: 40px 24px 80px">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; color: #16181D">
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="color: #5B5F66">Espace professionnel</span><h1 style="margin: 0; font-size: 36px">Bonjour Julien</h1></div>
+<button type="button" data-action="deconnecter" style="background: rgba(255,255,255,0.6); color: #16181D; border: 1px solid rgba(22,24,29,0.15); border-radius: 999px; padding: 12px 18px; font: inherit; font-weight: 600; cursor: pointer">Se déconnecter</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="background: rgba(255,255,255,0.62); border-radius: 24px; padding: 22px; border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(22,24,29,0.08)"><span style="color: #5B5F66; font-size: 14px">Gains ce mois-ci</span><strong style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 34px"><span class="barre">412,00 €</span></strong><span style="color: #15803D; font-size: 13px">+3 visios cette semaine</span></div>
+<div style="background: rgba(255,255,255,0.62); border-radius: 24px; padding: 22px; border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(22,24,29,0.08)"><span style="color: #5B5F66; font-size: 14px">Rendez-vous à venir</span><strong style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 34px">4</strong><span style="color: #B45309; font-size: 13px">1 demande à confirmer</span></div>
+<div style="background: rgba(255,255,255,0.62); border-radius: 24px; padding: 22px; border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(22,24,29,0.08)"><span style="color: #5B5F66; font-size: 14px">Note moyenne</span><strong style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 34px">4,8 / 5</strong><span style="color: #5B5F66; font-size: 13px">sur 23 avis</span></div>
+<div style="background: rgba(255,255,255,0.62); border-radius: 24px; padding: 22px; border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(22,24,29,0.08)"><span style="color: #5B5F66; font-size: 14px">Rapports à rédiger</span><strong style="display: block; font-family: 'Space Grotesk', sans-serif; font-size: 34px">1</strong><span style="color: #5B5F66; font-size: 13px">dans les 24 h</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 2 1 520px; min-width: 0; background: rgba(255,255,255,0.62); border-radius: 24px; padding: 24px; border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(22,24,29,0.08); display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px">Mon planning</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #FEF3C7; border-radius: 18px; padding: 14px 16px"><span><strong>Demain 10:00 · Visio</strong><br><span style="color: #5B5F66">Mme Martin · fissure sur mur porteur</span></span><span style="display: flex; gap: 8px"><button type="button" style="background: #1D4ED8; color: #FFFFFF; border: none; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 600">Confirmer</button><button type="button" style="background: #FFFFFF; color: #16181D; border: 1px solid #CBD5E1; border-radius: 999px; padding: 10px 16px; font: inherit">Refuser</button></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #EEF2F9; border-radius: 18px; padding: 14px 16px"><span><strong>Demain 18:00 · Visio · confirmé</strong><br><span style="color: #5B5F66">M. Bernard · fuite sous évier</span></span><button type="button" style="background: #FACC15; color: #16181D; border: none; border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700">Lancer la visio</button></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #EEF2F9; border-radius: 18px; padding: 14px 16px"><span><strong>Vendredi 14:00 · Visite · confirmé</strong><br><span style="color: #5B5F66">Mme Leroy · rénovation salle de bains</span></span><span style="color: #5B5F66; font-size: 14px">Rappel la veille</span></div>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: rgba(255,255,255,0.62); border-radius: 24px; padding: 24px; border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(16px); box-shadow: 0 8px 24px rgba(22,24,29,0.08); display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px">Raccourcis</h2>
+<a href="#" style="background: #EEF2F9; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #16181D; font-weight: 600">Ouvrir mes créneaux</a>
+<a href="#" style="background: #EEF2F9; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #16181D; font-weight: 600">Rédiger le rapport en attente</a>
+<a href="#" style="background: #EEF2F9; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #16181D; font-weight: 600">Mes prestations et tarifs</a>
+<a href="#" style="background: #EEF2F9; border-radius: 16px; padding: 14px 16px; text-decoration: none; color: #16181D; font-weight: 600">Guide du professionnel</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+</div>
+<script>
+(function(){
+var on="flex: 1; border: none; border-radius: 999px; padding: 10px; font: inherit; font-weight: 700; cursor: pointer; background: #FFFFFF; color: #1D4ED8; box-shadow: 0 1px 3px rgba(15,27,45,0.15)",off="flex: 1; border: none; border-radius: 999px; padding: 10px; font: inherit; font-weight: 600; cursor: pointer; background: transparent; color: #5B5F66";
+var c=document.getElementById('onglet-client'),p=document.getElementById('onglet-pro');
+c.onclick=function(){c.setAttribute('style',on);p.setAttribute('style',off);};
+p.onclick=function(){p.setAttribute('style',on);c.setAttribute('style',off);};
+document.querySelectorAll('[data-action]').forEach(function(b){b.onclick=function(){
+var co=b.getAttribute('data-action')==='connecter';
+document.getElementById('vue-connexion').hidden=co;document.getElementById('vue-tableau').hidden=!co;window.scrollTo(0,0);};});
+})();
+</script>
+</body>
+</html>
