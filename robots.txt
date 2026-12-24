@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /connexion.html
+
+Sitemap: https://visiobati.fr/sitemap.xml
